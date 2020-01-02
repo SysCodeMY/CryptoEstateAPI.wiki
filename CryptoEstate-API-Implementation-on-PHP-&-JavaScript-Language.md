@@ -1,7 +1,14 @@
-This guideline uses PHP programming language. Using API to interact with CryptoEstate is really simple.
+The following guide uses PHP and Javascript as a programming language for CryptoEstate API to interact with your project. 
+(This project is tested locally) The following steps are as explained below.
 
-<b>Step 1 : Install CORS on your browser </b><br/>
-When working with APIs in your application code, this error come out more often than it should. You need to install a specific plugin that will allow CORS (Access-Control-Allow-Origin) in your browser so it is easy for you to test and see the output of the data that available in API : [Chrome](https://chrome.google.com/webstore/detail/allow-cors-access-control/lhobafahddgcelffkeicbaginigeejlf?hl=en) | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/access-control-allow-origin/)
+
+<b>Step 1 : Install CORS extension on your browser </b><br/>
+Cross-Origin Resource Sharing (CORS) restricts HTTP and HTTPS requests made from scripts to resources in a different origin for security reasons, mainly to protect your user's data and prevent attacks that would compromise your app. When your application is being tested locally the error would appear:
+<br/>
+> XMLHttpRequest cannot load https://api.example.com. No 'Access-Control-Allow-Origin' header is present on the requested resource. Origin 'http://localhost:8100' is therefore not allowed access.
+<br/>
+
+You will be required to install a specific plugin that will allow CORS (Access-Control-Allow-Origin) in your browser so it is easy for you to test and see the output of the data that available in API : [Chrome](https://chrome.google.com/webstore/detail/allow-cors-access-control/lhobafahddgcelffkeicbaginigeejlf?hl=en) | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/access-control-allow-origin/)
 <br/>
 <br/>
 <b>Step 2 : Call The API In Your Code</b><br/>
