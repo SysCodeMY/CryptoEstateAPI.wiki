@@ -1,0 +1,87 @@
+This guideline uses PHP programming language. Using API to interact with CryptoEstate is really simple.
+
+<b>Step 1 : Install CORS on your browser </b><br/>
+When working with APIs in your application code, this error come out more often than it should. You need to install a specific plugin that will allow CORS (Access-Control-Allow-Origin) in your browser so it is easy for you to test and see the output of the data that available in API : [Chrome](https://chrome.google.com/webstore/detail/allow-cors-access-control/lhobafahddgcelffkeicbaginigeejlf?hl=en) | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/access-control-allow-origin/)
+<br/>
+<br/>
+<b>Step 2 : Call The API In Your Code</b><br/>
+The step is simple. For **Token List** function, you need to call the API :
+```
+"https://beta.cryptoestate.net/api/estate/token/list/(PROPRIETOR CODE)?userId=(USERID CODE)"
+```
+Example : <br/>
+```
+"https://beta.cryptoestate.net/api/estate/token/list/se13260?userId=e8dc0879-3da0-40e2-bba9-06f4b02da9b4"
+```
+For **Token Verify** function, you need to call the API :
+```
+"https://beta.cryptoestate.net/api/estate/token/verify/(PROPRIETOR CODE)?userId=(USERID CODE)&tokenId=(TOKENID CODE)"
+```
+Example : <br/>
+```
+"https://beta.cryptoestate.net/api/estate/token/verify/se13260?userId=e8dc0879-3da0-40e2-bba9-06f4b02da9b4&tokenId=197"
+```
+<br/>
+
+<b>Step 3 : JSON Data in CryptoEstate API</b><br/>
+Here is the example data using **Token Verify**:
+```
+{
+    "ipfsImageHash": "QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
+    "name": "Lot 1876547 Mukim Kajang",
+    "description": "Pajakan PTG/BPT/SEL 2/58/087(KL)",
+    "externalURL": null,
+    "category": "PTG/BPT/SEL 2/58/087(KL),Lot 1876547.,Lot 1876547",
+    "ipfsDocumentHash": "QmZPShrf945DBuRwG9CF3d3bs81YaMrJkXF4H8ZzFSoriF",
+    "recipientWallet": "0xe237f48cc65cf33c9f2b3c038d6eccab58e49674",
+    "tokenName": "Syscode",
+    "imageUrl": "https://beta.cryptoestate.net/public/getImage/fb7851ae-7c31-4801-9239-	9575013aa38e?hash=QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
+    "documentUrl": "https://beta.cryptoestate.net/public/getDocument/fb7851ae-7c31-4801-9239-	9575013aa38e?hash=QmZPShrf945DBuRwG9CF3d3bs81YaMrJkXF4H8ZzFSoriF"
+}
+```
+Here is the example data using **Token List**:
+```
+{
+    "ipfsImageHash": "QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
+    "name": "Lot 1876547 Mukim Kajang",
+    "description": "Pajakan PTG/BPT/SEL 2/58/087(KL)",
+    "externalURL": null,
+    "category": "PTG/BPT/SEL 2/58/087(KL),Lot 1876547.,Lot 1876547",
+    "ipfsDocumentHash": "QmZPShrf945DBuRwG9CF3d3bs81YaMrJkXF4H8ZzFSoriF",
+    "recipientWallet": "0xe237f48cc65cf33c9f2b3c038d6eccab58e49674",
+    "tokenName": "Syscode",
+    "imageUrl": "https://beta.cryptoestate.net/public/getImage/fb7851ae-7c31-4801-9239-	9575013aa38e?hash=QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
+    "documentUrl": "https://beta.cryptoestate.net/public/getDocument/fb7851ae-7c31-4801-9239-	9575013aa38e?hash=QmZPShrf945DBuRwG9CF3d3bs81YaMrJkXF4H8ZzFSoriF"
+}
+```
+
+<br/><b>Step 4 : Sample CryptoEstate API in Code</b><br/>
+The step is simple. Here is the example using JavaScript:
+```
+<script>
+var apiKey = "zxcvbnm123#";
+$(document).ready(function() {
+    $('#example').DataTable( {
+      "processing": true,
+      "serverSide": true,
+      "bSort": false,
+      "cache": false,
+        "ajax": {
+            "url": "https://beta.cryptoestate.net/api/estate/token/list/se13260?userId=e8dc0879-3da0-40e2-bba9-06f4b02da9b4",
+            "dataSrc": "",
+            "dataType": "json",
+            "Content-Length" : "9119989",
+            "type": "GET",
+            //only use line below if url is http
+              // beforeSend: function(xhr){xhr.setRequestHeader('x-api-key', apiKey);},
+        },
+        "contentType" : "application/json",
+        "columns": [
+            { "data": "name" },
+            { "data": "category" },
+            { "data": "description" }
+        ]
+    } );
+} );
+</script>
+```
