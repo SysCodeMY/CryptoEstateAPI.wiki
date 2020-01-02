@@ -59,7 +59,7 @@ Here is the example data using **Token List**:
 The step is simple. Here is the example using JavaScript:
 ```
 <script>
-var apiKey = "zxcvbnm123#";
+var apiKey = "[your own apiKey]";
 $(document).ready(function() {
     $('#example').DataTable( {
       "processing": true,
