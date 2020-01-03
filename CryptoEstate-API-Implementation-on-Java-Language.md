@@ -17,7 +17,7 @@ URL url = new URL("https://beta.cryptoestate.net/api/estate/token/list/"+propcod
 ```
 For **Token Verify** function, you need to call the API :
 ```
-URL url = new URL("https://beta.cryptoestate.net/api/estate/token/list/"+propcode+"?userId="+userId+"&tokenId="+tokenId);
+URL url = new URL("https://beta.cryptoestate.net/api/estate/token/verify/"+propcode+"?userId="+userId+"&tokenId="+tokenId);
 ```
 <br/>
 
