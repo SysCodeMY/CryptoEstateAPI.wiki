@@ -1,7 +1,7 @@
 This guideline uses C# programming language and you would need to use Microsoft Visual Studio. Using API to interact with CryptoEstate is really simple.
 
 <br/><b>Step 1 : Prepare Response Model</b><br/>
-Create a response model for each API functions. Make sure your response model property name is the same as in the JSON format. Here is the sample of JSON format for the Token Verify function<br/>
+Create a response model for each API functions. Make sure your response model property name is the same as in the JSON format. Here is the sample of JSON format for the Token List function<br/>
 ```
 {
     "ipfsImageHash": "QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
