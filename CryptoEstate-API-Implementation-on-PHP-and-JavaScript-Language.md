@@ -91,3 +91,38 @@ $(document).ready(function() {
 } );
 </script>
 ```
+
+<br/><b>Step 5 : Sample CryptoEstate API in Code</b><br/>
+The step is simple. Here is the example using CURL to interact with the API
+```
+<?php
+header('Access-Control-Allow-Origin: http://localhost/');
+    header("Access-Control-Allow-Credentials: true");
+    header('Access-Control-Allow-Methods: GET, PUT, POST, DELETE, OPTIONS');
+    header('Access-Control-Max-Age: 1000');
+    header('Access-Control-Allow-Headers: Origin, Content-Type, x-api-key , Authorization');
+require ('includes/header.php');
+$curl = curl_init();
+
+curl_setopt_array($curl, array(
+  CURLOPT_URL => "https://beta.cryptoestate.net/api/estate/token/list/[ proprietor code]?userId=[user ID]",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 0,
+  CURLOPT_FOLLOWLOCATION => true,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "GET",
+//line below use if its hyperledger
+  /*CURLOPT_HTTPHEADER => array(
+    "x-api-key: zxcvbnm123#",
+    "Content-Type: application/json"
+  ),*/
+));
+
+//$response = curl_exec($curl);
+  curl_close($curl);
+
+//echo $response;
+?>
+```
