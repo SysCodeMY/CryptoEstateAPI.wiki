@@ -1,30 +1,6 @@
 This guideline uses C# programming language and you would need to use Microsoft Visual Studio. Using API to interact with CryptoEstate is really simple.
 
-<b>Step 1 : Install Refit on Microsoft Visual Studio</b><br/>
-Install refit to your solution, your required refit version varies with your .NET Framework,version compatibility. Refit currently supports any .NET Standard 1.4 such as UWP, Xamarin.Android, Xamarin.Mac, Xamarin.iOS, Desktop .NET 4.6.1, .NET Core and Uno Platform. For more info please visit: https://github.com/reactiveui/refit<br/>
-<br/>
-<b>Step 2 : Interface</b><br/>
-Create an interface for the API. For this example, we will be using 2 API request; list and verify token.<br/>
-```
-using Refit;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using UniDemo.Services.ResponseModel;
-
-namespace UniDemo.Services.ApiGate
-{
-    public interface IEstateService
-    {
-        [Get("/api/estate/token/list/{code}")]
-        Task<List<TokenResponseModel>> GetTokenList(string code,[AliasAs("userId")] string userId);
-
-        [Get("/api/estate/token/verify/{code}")]
-        Task<VerifyTokenResponse> GetVerifyToken(string code, [AliasAs("userId")] string userId,[AliasAs("tokenId")] string tokenId);
-    }
-}
-```
-<br/>A request URL can be updated dynamically using replacement blocks and parameters on the method. A replacement block is an alphanumeric string surrounded by { and }. If the name of your parameter doesn't match the name in the URL path, use the AliasAs attribute.<br/>
-<br/><b>Step 3 : Prepare Response Model</b><br/>
+<br/><b>Step 1 : Prepare Response Model</b><br/>
 Create a response model for each API functions. Make sure your response model property name is the same as in the JSON format. Here is the sample of JSON format for the Token Verify function<br/>
 ```
 {
@@ -134,42 +110,40 @@ namespace UniDemo.Services.ResponseModel
 }
 ```
 
-<br/> <b>Step 4 : Service </b> <br/>
-RestService class generates an implementation of IGitHubApi that uses HttpClient to make its calls: <br/>
+<br/> <b>Step 2 : Service </b> <br/>
+First, use NuGet package manager to install the Web API Client Libraries package. Make sure all of the necessary libraries is added to your project.<br/>
 ```
-api = RestService.For<IEstateService>("https://beta.cryptoestate.net");
-```
-
-<br/>That’s it! now you can call the API from your controller. <br/>
-```
-using Refit;
-using System.Collections.Generic;
+using System;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading.Tasks;
-using UniDemo.Services.ResponseModel;
+```
 
-namespace UniDemo.Services.ApiGate
+<br/>The HttpClient is intended to be instantiated once and reused throughout the life of an application. <br/>
+```
+static HttpClient client = new HttpClient();
+```
+Get the URL path of the request you want to get. Sets the base URI for HTTP requests. Change the port number to the port used in the server app. Sets the Accept header to "application/json". 
+
+```
+public async Task<ActionResult> VerifyToken(string path)
 {
-    public class ApiService
-    {
-        private IEstateService api;
+   // URL path
+   path = "https://beta.cryptoestate.net/api/estate/token/verify/se13260?userId=e8dc0879-3da0- 40e2-bba9-06f4b02da9b4&tokenId=197";
+   // Update port # in the following line.
+   client.BaseAddress = new Uri("https://beta.cryptoestate.net");
+   client.DefaultRequestHeaders.Accept.Clear();
+   client.DefaultRequestHeaders.Accept.Add(
+   new MediaTypeWithQualityHeaderValue("application/json"));
 
-        public ApiService()
-        {
-            api = RestService.For<IEstateService>("https://beta.cryptoestate.net");
-        }
-
-        public async Task<List<TokenResponseModel>> GetTokenList(string code, string userId)
-        {
-            var data = await api.GetTokenList(code,userId);
-            return data;
-        }
-
-        public async Task<VerifyTokenResponse> GetVerifyToken(string code, string userId, string tokenId)
-        {
-            var data = await api.GetVerifyToken(code, userId, tokenId);
-            return data;
-        }
-    }
+    VerifyTokenViewModel model = null;
+    HttpResponseMessage response = await client.GetAsync(path);
+    if (response.IsSuccessStatusCode)
+      {
+         model = await response.Content.ReadAsAsync<VerifyTokenViewModel>();
+      }
+    return View(model);
 }
 ```
-
+The GetAsync method sends the HTTP GET request. When the method completes, it returns an HttpResponseMessage that contains the HTTP response. Assign the HTTP response to your response model. That’s it! now you can call the Api from your controller. For more detailed info please visit: https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/calling-a-web-api-from-a-net-client 
