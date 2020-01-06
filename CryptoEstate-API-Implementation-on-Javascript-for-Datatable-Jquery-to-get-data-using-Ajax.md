@@ -78,8 +78,6 @@ $(document).ready(function() {
             "dataType": "json",
             "Content-Length" : "9119989",
             "type": "GET",
-            //only use line below if url is http
-              // beforeSend: function(xhr){xhr.setRequestHeader('x-api-key', apiKey);},
         },
         "contentType" : "application/json",
         "columns": [
@@ -107,11 +105,7 @@ curl_setopt_array($curl, array(
   CURLOPT_FOLLOWLOCATION => true,
   CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
   CURLOPT_CUSTOMREQUEST => "GET",
-//line below use if its hyperledger
-  /*CURLOPT_HTTPHEADER => array(
-    "x-api-key: [your apikey]",
-    "Content-Type: application/json"
-  ),*/
+
 ));
 
 //$response = curl_exec($curl);
