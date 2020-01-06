@@ -96,12 +96,6 @@ $(document).ready(function() {
 The step is simple. Here is the example using CURL to interact with the API
 ```
 <?php
-header('Access-Control-Allow-Origin: http://localhost/');
-    header("Access-Control-Allow-Credentials: true");
-    header('Access-Control-Allow-Methods: GET, PUT, POST, DELETE, OPTIONS');
-    header('Access-Control-Max-Age: 1000');
-    header('Access-Control-Allow-Headers: Origin, Content-Type, x-api-key , Authorization');
-require ('includes/header.php');
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
