@@ -1,4 +1,4 @@
-The following guide uses PHP and Javascript as a programming language for CryptoEstate API to interact with your project. 
+The following guide uses Javascript for Datatable Jquery to get data using Ajax as a programming language for CryptoEstate API to interact with your project. 
 (This project is tested locally) The following steps are as explained below.
 
 
@@ -26,7 +26,7 @@ For **Token Verify** function, you need to call the API :
 ```
 Example : <br/>
 ```
-"https://beta.cryptoestate.net/api/estate/token/verify/se13260?userId=e8dc0879-3da0-40e2-bba9-06f4b02da9b4&tokenId=197"
+"https://beta.cryptoestate.net/api/estate/token/verify/[proprietor code]?userId=[userId]&tokenId=[tokenId]"
 ```
 <br/>
 
@@ -73,7 +73,7 @@ $(document).ready(function() {
       "bSort": false,
       "cache": false,
         "ajax": {
-            "url": "https://beta.cryptoestate.net/api/estate/token/list/se13260?userId=e8dc0879-3da0-40e2-bba9-06f4b02da9b4",
+            "url": "https://beta.cryptoestate.net/api/estate/token/list/[proprietor code]?userId=[userId]",
             "dataSrc": "",
             "dataType": "json",
             "Content-Length" : "9119989",
