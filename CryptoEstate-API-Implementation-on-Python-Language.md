@@ -10,7 +10,7 @@ The step is simple. For **Token List** function, you need to call the API :
 ```
 Example : <br/>
 ```
-"https://beta.cryptoestate.net/api/estate/token/list/se13260?userId=e8dc0879-3da0-40e2-bba9-06f4b02da9b4"
+"https://beta.cryptoestate.net/api/estate/token/list/(PROPRIETOR CODE)?userId=(USERID CODE)"
 ```
 For **Token Verify** function, you need to call the API :
 ```
@@ -18,7 +18,7 @@ For **Token Verify** function, you need to call the API :
 ```
 Example : <br/>
 ```
-"https://beta.cryptoestate.net/api/estate/token/verify/se13260?userId=e8dc0879-3da0-40e2-bba9-06f4b02da9b4&tokenId=197"
+"https://beta.cryptoestate.net/api/estate/token/verify/(PROPRIETOR CODE)?userId=(USERID CODE)&tokenId=(TOKENID)"
 ```
 <br/>
 
@@ -61,7 +61,7 @@ import requests
 import json
 
 #getting input
-propcode, userId = input("Enter your proprietor code followed with space and then user id ").split()
+propcode, userId = input("Enter your proprietor code followed with space and then user id: ").split()
 
 # api-endpoint
 URL = "https://beta.cryptoestate.net/api/estate/token/list/"+propcode+"?"
