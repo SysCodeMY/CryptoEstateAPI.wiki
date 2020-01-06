@@ -109,7 +109,7 @@ curl_setopt_array($curl, array(
   CURLOPT_CUSTOMREQUEST => "GET",
 //line below use if its hyperledger
   /*CURLOPT_HTTPHEADER => array(
-    "x-api-key: zxcvbnm123#",
+    "x-api-key: [your apikey]",
     "Content-Type: application/json"
   ),*/
 ));
