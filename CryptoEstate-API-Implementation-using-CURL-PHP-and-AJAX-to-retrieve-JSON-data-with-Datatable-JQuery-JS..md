@@ -1,4 +1,4 @@
-The following guide uses Javascript for Datatable Jquery to get data using Ajax as a programming language for CryptoEstate API to interact with your project. 
+The following guide uses CURL PHP and AJAX to retrieve JSON data with Datatable JQuery JS as a programming language for CryptoEstate API to interact with your project. 
 (This project is tested locally) The following steps are as explained below.
 
 
@@ -62,7 +62,7 @@ Here is the example data using **Token List**:
 ```
 
 <br/><b>Step 4 : Sample CryptoEstate API in Code</b><br/>
-The step is simple. Here is the example using Javascript for Datatable Jquery to get data using Ajax:
+The step is simple. Here is the example using AJAX to retrieve JSON data with Datatable JQuery JS.:
 ```
 <script>
 var apiKey = "[your own apiKey]";
@@ -91,7 +91,7 @@ $(document).ready(function() {
 ```
 
 <br/><b>Step 5 : Sample CryptoEstate API in Code</b><br/>
-The step is simple. Here is the example using CURL to interact with the API
+The step is simple. Here is the example using CURL PHP to interact with the API
 ```
 <?php
 $curl = curl_init();
