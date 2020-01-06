@@ -62,7 +62,7 @@ Here is the example data using **Token List**:
 ```
 
 <br/><b>Step 4 : Sample CryptoEstate API in Code</b><br/>
-The step is simple. Here is the example using JavaScript:
+The step is simple. Here is the example using Javascript for Datatable Jquery to get data using Ajax:
 ```
 <script>
 var apiKey = "[your own apiKey]";
