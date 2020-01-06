@@ -34,16 +34,15 @@ Example : <br/>
 Here is the example data using **Token Verify**:
 ```
 {
-    "ipfsImageHash": "QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
-    "name": "Lot 1876547 Mukim Kajang",
-    "description": "Pajakan PTG/BPT/SEL 2/58/087(KL)",
-    "externalURL": null,
-    "category": "PTG/BPT/SEL 2/58/087(KL),Lot 1876547.,Lot 1876547",
-    "ipfsDocumentHash": "QmZPShrf945DBuRwG9CF3d3bs81YaMrJkXF4H8ZzFSoriF",
-    "recipientWallet": "0xe237f48cc65cf33c9f2b3c038d6eccab58e49674",
-    "tokenName": "Syscode",
-    "imageUrl": "https://beta.cryptoestate.net/public/getImage/fb7851ae-7c31-4801-9239-	9575013aa38e?hash=QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
-    "documentUrl": "https://beta.cryptoestate.net/public/getDocument/fb7851ae-7c31-4801-9239-	9575013aa38e?hash=QmZPShrf945DBuRwG9CF3d3bs81YaMrJkXF4H8ZzFSoriF"
+        "description": "Pajakan PTG/BPT/SEL 2/58/087(KL)",
+        "name": "Lot 1876547 Mukim Kajang",
+        "category": "PTG/BPT/SEL 2/58/087(KL),Lot 1876547.,Lot 1876547",
+        "image": "QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
+        "external_url": null,
+        "document": "QmZPShrf945DBuRwG9CF3d3bs81YaMrJkXF4H8ZzFSoriF",
+        "tokenId": 197,
+        "imageUrl": "https://beta.cryptoestate.net/public/getImage/fb7851ae-7c31-4801-9239-9575013aa38e?hash=QmPaxdPdKhQKomMDqL5Bn88aEeSjVZQuGbKDGFD4Hu6jwF",
+        "type": null
 }
 ```
 Here is the example data using **Token List**:
