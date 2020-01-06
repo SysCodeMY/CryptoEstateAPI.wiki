@@ -26,7 +26,7 @@ For **Token Verify** function, you need to call the API :
 ```
 Example : <br/>
 ```
-"https://beta.cryptoestate.net/api/estate/token/verify/[proprietor code]?userId=[userId]&tokenId=[tokenId]"
+"https://beta.cryptoestate.net/api/estate/token/verify/(PROPRIETOR CODE)?userId=(USERID)&tokenId=(TOKENID)"
 ```
 <br/>
 
@@ -99,7 +99,7 @@ The step is simple. Here is the example using CURL to interact with the API
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
-  CURLOPT_URL => "https://beta.cryptoestate.net/api/estate/token/list/[ proprietor code]?userId=[user ID]",
+  CURLOPT_URL => "https://beta.cryptoestate.net/api/estate/token/list/(PROPRIETOR CODE)?userId=(USERID)",
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_ENCODING => "",
   CURLOPT_MAXREDIRS => 10,
